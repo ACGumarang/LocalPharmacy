@@ -1,0 +1,142 @@
+.orders-container {
+  font-family: "Arimo", sans-serif;
+  background-color: #fff8f7;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.orders-container h1 {
+  color: #ff6f61;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.orders-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Order Card */
+.order-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #ffe4e0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.order-header h3 {
+  color: #333;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Status Badges */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.status-badge.pending {
+  background-color: #ffe08a;
+  color: #805500;
+}
+
+.status-badge.completed {
+  background-color: #a8e6a3;
+  color: #1b5e20;
+}
+
+.status-badge.cancelled {
+  background-color: #ffb3b3;
+  color: #8b0000;
+}
+
+.status-badge.other {
+  background-color: #ddd;
+  color: #333;
+}
+
+/* Order Details */
+.order-body p {
+  margin: 6px 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.product-list {
+  margin-top: 8px;
+  color: #444;
+  background: #fff6f5;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #ff6f61;
+}
+
+/* Empty / Not Logged In States */
+.orders-container.empty,
+.orders-container.not-logged-in {
+  text-align: center;
+  padding-top: 4rem;
+}
+
+.orders-container.empty button,
+.orders-container.not-logged-in button {
+  background-color: #ff6f61;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  margin-top: 1rem;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.orders-container.empty button:hover,
+.orders-container.not-logged-in button:hover {
+  background-color: #e85c52;
+}
+
+.loading {
+  text-align: center;
+  padding: 4rem;
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .order-card {
+    padding: 1rem;
+  }
+
+  .orders-container h1 {
+    font-size: 1.5rem;
+  }
+}

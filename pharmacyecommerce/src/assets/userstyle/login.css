@@ -1,0 +1,217 @@
+
+
+.modal-overlay ~ * .close-btn,
+.modal-overlay ~ * .fa-xmark {
+  display: none !important;
+}
+
+/*Modal Overlay*/
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 9999;
+}
+
+/*Modal Form Container*/
+.form {
+  background: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*Form Content*/
+.form-content form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  position: relative;
+  
+}
+
+.form-group label {
+  display: block;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.3rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.6rem 2.5rem 0.6rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #ff6f61;
+}
+
+.icon {
+  position: absolute;
+  right: 10px;
+  top: 38px;
+  color: #888;
+  font-size: 1rem;
+}
+
+.icon.password-toggle {
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.icon.password-toggle:hover {
+  color: #ff6f61;
+}
+
+
+.form-group button {
+  width: 100%;
+  background-color: #ff6f61;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.form-group button:hover {
+  background-color: #e2594d;
+}
+
+
+.signup-text {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.signup-text a {
+  color: #ff6f61;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-text a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 480px) {
+  .form {
+    width: 100%;
+    max-width: 95%;
+    padding: 1.2rem;
+    border-radius: 8px;
+  }
+
+  .form-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .form-header h6 {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group input {
+    padding: 0.5rem 2rem 0.5rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .form-group button {
+    font-size: 0.95rem;
+    padding: 0.6rem;
+  }
+
+  .signup-text {
+    font-size: 0.85rem;
+  }
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  color: #ff6f61;
+  transform: scale(1.1);
+}
+
+@media (max-width: 480px) {
+  .close-btn {
+    font-size: 1.2rem;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+.login-link {
+  background: none;
+  border: none;
+  color: #ff6f61;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 500;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.login-link:hover {
+  color: #ff6f61;
+  text-decoration: none;
+}
+
+.login-link:focus {
+  outline: none;
+}

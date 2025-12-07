@@ -1,0 +1,41 @@
+.admin-users-container {
+  padding: 2rem;
+}
+
+.admin-users-container h1 {
+  margin-bottom: 1.5rem;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 12px 8px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.admin-users-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+}
+
+.admin-users-table tr:hover {
+  background-color: #fafafa;
+}
+
+.delete-btn {
+  background-color: #e53935;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #c62828;
+}

@@ -1,0 +1,20 @@
+.product-page {
+  padding-top: 40px;
+}
+
+.product-page img {
+  transition: transform 0.3s ease;
+}
+
+.product-page img:hover {
+  transform: scale(1.05);
+}
+
+.product-page h2 {
+  color: #333;
+}
+
+.product-page button {
+  padding: 10px 20px;
+  font-weight: 500;
+}
