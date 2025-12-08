@@ -1,45 +1,80 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../../assets/userstyle/login.css";
+import api from "../../api/axiosConfig";
 
 const Login = ({ onLoginSuccess, closeModal }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [loginMessage, setLoginMessage] = useState("");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  
+  const [isLoading, setIsLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    email: "",
+    password: ""
+  });
+
+  const navigate = useNavigate();
 
   const togglePassword = () => setShowPassword((prev) => !prev);
 
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (loginMessage) setLoginMessage("");
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
+    
+    if (!formData.email.trim() || !formData.password.trim()) {
+      setLoginMessage("Please fill in all fields");
+      return;
+    }
+
+    setIsLoading(true);
 
     try {
-      const response = await fetch(
-        `https://sheetdb.io/api/v1/61vy4gfmjolzn/search?sheet=Users&username=${username}&password=${password}`
-      );
-      const data = await response.json();
+      const { data } = await api.post("/login.php", formData);
+      
+      if (data.success) {
+        const user = data.user;
 
-      if (data.length > 0) {
-        const user = data[0]; 
+        // Save user info
+        sessionStorage.setItem("loggedInUser", JSON.stringify({
+          id: user.id,
+          email: user.email,
+          firstname: user.firstname,
+          lastname: user.lastname,
+          role: user.role || "user"
+        }));
 
-        // Save all user info for later use
-        sessionStorage.setItem("loggedInUser", user.username);
+        // Also save individual items for easy access
+        sessionStorage.setItem("userId", user.id);
+        sessionStorage.setItem("userEmail", user.email);
         sessionStorage.setItem("firstName", user.firstname);
         sessionStorage.setItem("lastName", user.lastname);
-        sessionStorage.setItem("email", user.email);
-        sessionStorage.setItem("address", user.address);
-        sessionStorage.setItem("phone", user.phone);
-        sessionStorage.removeItem("loggedInAdmin");
+        sessionStorage.setItem("userRole", user.role || "user");
 
-        // Notify Navbar
+        setLoginMessage("Login successful!");
+
+        // Notify parent
         if (onLoginSuccess) onLoginSuccess();
-        if (closeModal) closeModal();
+
+        // Close modal after delay
+        setTimeout(() => {
+          if (closeModal) closeModal();
+          navigate("/");
+          // Refresh to update navbar
+          window.location.reload();
+        }, 1000);
+
       } else {
-        setLoginMessage("Invalid credentials. Please try again.");
+        setLoginMessage(data.message || "Invalid email or password");
       }
     } catch (error) {
-      console.error("Error:", error);
-      setLoginMessage("Something went wrong. Please try again later.");
+      console.error("Login error:", error);
+      setLoginMessage("Connection error. Please try again.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -49,22 +84,24 @@ const Login = ({ onLoginSuccess, closeModal }) => {
         <div className="form-header">
           <h1>Welcome Back!</h1>
           <h6>Sign in with your account</h6>
-           <button className="close-btn" onClick={closeModal}>
-            <i className="fa-solid fa-xmark"></i></button>
+          <button className="close-btn" onClick={closeModal}>
+            <i className="fa-solid fa-xmark"></i>
+          </button>
         </div>
 
         <div className="form-content">
           <form onSubmit={handleLogin}>
             <div className="form-group">
-              <label htmlFor="username">Username/Email</label>
+              <label htmlFor="email">Email</label>
               <input
-                type="text"
-                id="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
                 required
+                disabled={isLoading}
               />
-              <i className="fa-solid fa-user icon"></i>
             </div>
 
             <div className="form-group">
@@ -72,33 +109,43 @@ const Login = ({ onLoginSuccess, closeModal }) => {
               <input
                 type={showPassword ? "text" : "password"}
                 id="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                name="password"
+                value={formData.password}
+                onChange={handleInputChange}
+                autoComplete="off"
                 required
+                disabled={isLoading}
               />
-              <i
-                className={`fa-solid ${
-                  showPassword ? "fa-eye" : "fa-eye-slash"
-                } icon password-toggle`}
-                onClick={togglePassword}
-              ></i>
             </div>
 
             {loginMessage && (
-              <p className="error-message text-danger mt-2">{loginMessage}</p>
+              <div className={`message ${loginMessage.includes("successful") ? "success" : "error"}`}>
+                {loginMessage}
+              </div>
             )}
 
             <div className="form-group">
-              <button type="submit" className="btn btn-primary w-100">
-                Login
+              <button 
+                type="submit" 
+                className="btn btn-primary w-100"
+                disabled={isLoading}
+              >
+                {isLoading ? "Logging in..." : "Login"}
               </button>
             </div>
 
-            <p className="signup-text text-center mt-3">
-              Don’t have an account?{" "}
-              <a href="/Register" className="login-link">
+            <p className="text-center mt-3">
+              Don't have an account?{" "}
+              <button
+                type="button"
+                className="login-link"
+                onClick={() => {
+                  if (closeModal) closeModal();
+                  navigate("/Register");
+                }}
+              >
                 Sign up
-              </a>
+              </button>
             </p>
           </form>
         </div>
