@@ -27,8 +27,9 @@ import AdminProducts from "./pages/adminpages/AdminProducts";
 import AdminViewUsers from "./pages/adminpages/AdminViewUsers";
 import AdminPrescription from "./pages/adminpages/AdminPrescription";
 import AdminOrders from "./pages/adminpages/AdminOrders";
+
 function App() {
- const isAdminLoggedIn = sessionStorage.getItem("loggedInAdmin");
+  const isAdminLoggedIn = sessionStorage.getItem("loggedInAdmin");
 
   return (
     <Router>
@@ -52,8 +53,7 @@ function App() {
                   path="/AdminLogin"
                   element={
                     isAdminLoggedIn ? (
-                     <Navigate to="/admin/dashboard" />
-
+                      <Navigate to="/admin/dashboard" />
                     ) : (
                       <AdminLogin />
                     )
@@ -65,26 +65,58 @@ function App() {
           }
         />
 
-        {/* ADMIN ROUTES */}
+        {/* ADMIN ROUTES - Fixed Structure */}
         <Route
-  path="/admin/*"
-  element={
-    isAdminLoggedIn ? (
-      <>
-        <AdminSidebar />
-        <Routes>
-          <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="products" element={<AdminProducts />} />
-          <Route path="users" element={<AdminViewUsers />} />
-          <Route path="prescription" element={<AdminPrescription />} />
-          <Route path="orders" element={<AdminOrders />} />
-        </Routes>
-      </>
-    ) : (
-      <Navigate to="/AdminLogin" />
-    )
-  }
-/>
+          path="/admin/*"
+          element={
+            isAdminLoggedIn ? (
+              <Routes>
+                <Route 
+                  path="dashboard" 
+                  element={
+                    <AdminSidebar>
+                      <AdminDashboard />
+                    </AdminSidebar>
+                  } 
+                />
+                <Route 
+                  path="products" 
+                  element={
+                    <AdminSidebar>
+                      <AdminProducts />
+                    </AdminSidebar>
+                  } 
+                />
+                <Route 
+                  path="users" 
+                  element={
+                    <AdminSidebar>
+                      <AdminViewUsers />
+                    </AdminSidebar>
+                  } 
+                />
+                <Route 
+                  path="prescription" 
+                  element={
+                    <AdminSidebar>
+                      <AdminPrescription />
+                    </AdminSidebar>
+                  } 
+                />
+                <Route 
+                  path="orders" 
+                  element={
+                    <AdminSidebar>
+                      <AdminOrders />
+                    </AdminSidebar>
+                  } 
+                />
+              </Routes>
+            ) : (
+              <Navigate to="/AdminLogin" />
+            )
+          }
+        />
       </Routes>
     </Router>
   );
